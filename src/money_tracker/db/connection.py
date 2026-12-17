@@ -2,15 +2,16 @@ import os
 from pathlib import Path
 from typing import LiteralString, cast
 
-import psycopg
+from psycopg import Connection
+from psycopg.rows import DictRow, dict_row
 
 SQL_DIR = Path(__file__).parent # gives the 'db' folder (parent)
 schema_filename = "schema.sql"
 seed_filename = "seed.sql"
 drop_filename = "drop.sql"
 
-def get_connection() -> psycopg.Connection:
-    return psycopg.connect(os.environ["DATABASE_URL"])
+def get_connection() -> Connection[DictRow]:
+    return Connection[DictRow].connect(os.environ["DATABASE_URL"], row_factory=dict_row)
 
 def run_sql_file(filename: str) -> None:
     sql = (SQL_DIR / "sql" / filename).read_text(encoding="utf-8")

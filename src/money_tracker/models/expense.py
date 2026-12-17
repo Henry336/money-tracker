@@ -10,3 +10,8 @@ class ExpenseCreate(BaseModel):
     spent_at: AwareDatetime
     payment_method: Literal["cash", "bank"] = "bank"
     notes: str | None = Field(default=None, max_length=300)
+
+
+class Expense(ExpenseCreate):
+    id: int
+    created_at: AwareDatetime
