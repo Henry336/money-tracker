@@ -1,6 +1,8 @@
-import psycopg
-from decimal import Decimal
 from datetime import datetime
+from decimal import Decimal
+
+import psycopg
+
 
 # Create a new expense
 def insert_expense(
@@ -19,6 +21,19 @@ def insert_expense(
         RETURNING *
         """,
         (name, amount, spent_at, payment_method, notes)
+    ).fetchone()
+
+# Delete an expense by ID
+def delete_expense(
+        conn: psycopg.Connection,
+        target_id: int
+): 
+    return conn.execute("""
+        DELETE FROM expenses
+        WHERE id = %s
+        RETURNING *
+    """,
+    (target_id,)
     ).fetchone()
 
 

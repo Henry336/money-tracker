@@ -1,6 +1,7 @@
-from fastapi import FastAPI
-from money_tracker.db.connection import init_db, get_connection
-from money_tracker.db.queries import insert_expense
+from fastapi import FastAPI, HTTPException
+
+from money_tracker.db.connection import get_connection, init_db
+from money_tracker.db.queries import delete_expense, insert_expense
 from money_tracker.models.expense import ExpenseCreate
 
 app = FastAPI()
@@ -35,3 +36,10 @@ def create_expense(expense: ExpenseCreate):
             expense.notes
         )
 
+@app.delete("/expenses/{expense_id}", status_code=200)
+def remove_expense(expense_id: int):
+    with get_connection() as conn:
+        deleted_expense = delete_expense(conn, expense_id)
+        if deleted_expense is None:
+            raise HTTPException(404, f"Could not find an instance matching the ID {expense_id}")
+        return deleted_expense

@@ -1,7 +1,8 @@
 from decimal import Decimal
-from datetime import datetime, timezone
-from pydantic import BaseModel, Field, AwareDatetime
 from typing import Literal
+
+from pydantic import AwareDatetime, BaseModel, Field
+
 
 class ExpenseCreate(BaseModel):
     name: str = Field(min_length=1, max_length=29)

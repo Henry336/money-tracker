@@ -1,7 +1,8 @@
-from typing import Any
-from typing import Annotated
 from datetime import datetime
+from typing import Annotated, Any
+
 from pydantic import BaseModel
+
 
 def get_full_name(first_name: str, last_name: str) -> str:
     full_name = first_name.title() + " " + last_name.title()

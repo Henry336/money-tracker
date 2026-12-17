@@ -1,9 +1,8 @@
 import os
 from pathlib import Path
+from typing import LiteralString, cast
 
 import psycopg
-
-from typing import LiteralString, cast
 
 SQL_DIR = Path(__file__).parent # gives the 'db' folder (parent)
 schema_filename = "schema.sql"

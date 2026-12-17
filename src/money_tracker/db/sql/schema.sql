@@ -6,7 +6,7 @@ CREATE TABLE IF NOT EXISTS expenses (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     payment_method TEXT NOT NULL DEFAULT 'bank' 
     CHECK (payment_method IN ('cash', 'bank')),
-    notes TEXT CHECK (length(notes) < 500)
+    notes TEXT CHECK (length(notes) < 300)
 );
 
 
