@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Hein Lin Htet", email = "heinlinhtet3306@gmail.com" }
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "fastapi[standard]>=0.168.0",
     "psycopg[binary]>=3.3.10",
@@ -23,4 +23,7 @@ requires = ["uv_build>=0.12.3,<0.13.0"]
 build-backend = "uv_build"
 
 [tool.fastapi]
+entrypoint = "src.money_tracker.main:app"
+
+[tool.vercel]
 entrypoint = "src.money_tracker.main:app"
